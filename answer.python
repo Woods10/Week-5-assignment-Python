@@ -1,0 +1,76 @@
+class Smartphone:
+    def __init__(self, brand, model, storage, battery_life):
+        self.brand = brand
+        self.model = model
+        self.storage = storage
+        self.battery_life = battery_life
+
+    def call(self, number):
+        return f"Calling {number} from {self.model}..."
+
+    def charge(self):
+        return f"{self.model} is charging... Battery at {self.battery_life}%"
+
+    def __str__(self):
+        return f"{self.brand} {self.model} with {self.storage}GB storage and {self.battery_life}% battery"
+
+
+# Inheritance Example
+class GamingSmartphone(Smartphone):
+    def __init__(self, brand, model, storage, battery_life, cooling_system):
+        super().__init__(brand, model, storage, battery_life)
+        self.cooling_system = cooling_system
+
+    def play_game(self, game):
+        return f"Playing {game} on {self.model} with {self.cooling_system} cooling system!"
+
+    # Polymorphism: override charge method
+    def charge(self):
+        return f"{self.model} charges extra fast with a gaming charger!"
+
+
+# ------------------------------
+# Activity 2: Polymorphism Challenge
+# ------------------------------
+
+class Vehicle:
+    def move(self):
+        raise NotImplementedError("Subclasses must implement move()")
+
+
+class Car(Vehicle):
+    def move(self):
+        return "Driving "
+
+
+class Plane(Vehicle):
+    def move(self):
+        return "Flying "
+
+
+class Bicycle(Vehicle):
+    def move(self):
+        return "Cycling "
+
+
+# ------------------------------
+# Test the Program
+# ------------------------------
+if __name__ == "__main__":
+    # Assignment 1 demo
+    phone = Smartphone("Apple", "iPhone 15", 256, 80)
+    gaming_phone = GamingSmartphone("Asus", "ROG Phone 7", 512, 95, "liquid cooling")
+
+    print(phone)
+    print(phone.call("+123456789"))
+    print(phone.charge())
+    print()
+    print(gaming_phone)
+    print(gaming_phone.play_game("PUBG"))
+    print(gaming_phone.charge())  # overridden method
+    print()
+
+    # Activity 2 demo
+    vehicles = [Car(), Plane(), Bicycle()]
+    for v in vehicles:
+        print(v.move())
